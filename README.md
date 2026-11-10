@@ -1,6 +1,6 @@
 # Decoding Human Brain Development Through Single-Cell Transcriptomics
 
-MSc Bioinformatics project, University of Bristol.
+Independent project.
 
 **Status:** in progress (Stage 0: project setup)
 
