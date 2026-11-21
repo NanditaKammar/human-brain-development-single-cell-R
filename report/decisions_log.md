@@ -1,0 +1,26 @@
+# Decisions log
+
+Each entry: date, decision, reason.
+
+## 2026-11-10 (project setup)
+- Primary dataset: Zhong et al. 2018 (GEO GSE104276). Reason: open access, widest stage range (GW8-26), small enough to inspect fully.
+- Project theme: robustness-first reanalysis of progenitor-to-neuron differentiation. Reason: tests which results survive changes in method, time labels and dataset.
+- Planned replication dataset: to be chosen after checking data access. Not yet verified.
+- Planned extension (exploratory): timing of autism-associated genes along the trajectory, with an interactive 3D protein explorer. Starting with SFARI high-confidence genes; version and download date to be recorded.
+- Project is independent; no institutional affiliation stated in the repository.
+
+
+## 2026-11-21
+- Matrix confirmed as 24,153 genes x 2,394 cells (57,822,282 entries; matches file name and a secondary report).
+- Cell names encode week and specimen label: 12 specimen labels across 9 weeks (GW10 has 3, GW23 has 2, others 1). To be confirmed against GEO metadata and the sample sheet.
+- Donor and age are nearly confounded (7 of 9 weeks have one specimen). H2 correlation will be reported at specimen level and treated with caution.
+- Two largest specimens (GW16, GW26) supply 64.2% of cells.
+- Addition to H3, made before any expression analysis: leave-one-specimen-out robustness analysis.
+- Two cells have zero total counts and will be removed at QC.
+
+## 2026-11-21 (sample sheet)
+- Authors' sheet GSE104276_readme_sample_barcode.xlsx has SampleInfo (2,309 cells) and Monocle pseudotime for 1,540 cells (PFC_NPCneuglia_monocle_ident).
+- Authors' cell types, subcluster labels and Monocle pseudotime are used ONLY as an external benchmark, never as input to clustering, annotation or trajectory inference. Reason: avoids circularity.
+- Addition to H2 and H3 (before any expression analysis): compare our Slingshot pseudotime and clusters against the authors' Monocle pseudotime and labels.
+- CellNameBarcodeID sheet has inconsistent sample names (e.g. GW23_PFC1_1 repeated); not used for mapping. Matching is by exact cell name with mismatches reported.
+- Primer sheet suggests barcoded, UMI-tagged, 3'-end capture. Platform description to be verified in the Methods before reporting.
