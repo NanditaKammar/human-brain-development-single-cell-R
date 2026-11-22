@@ -72,3 +72,15 @@ Each entry: date, decision, reason.
 - Floor of 1,000 genes keeps 2,344 of 2,394 cells. Every specimen keeps >= 23 cells; no specimen loses more than 4.9% (GW23_PFC1: 7 of 143; GW26_PFC1: 27 of 747; GW16_PFC1: 9 of 789). GW08 and GW13 lose none. No specimen-specific concern.
 - Authors' Gene_num: minimum 1,009 (85 NA = cells outside their set); correlation with our n_genes 0.895; medians differ (2,560 vs 4,028 in their set), so it is a different measure. Consistent with a ~1,000-gene filter on their side; not an exact replication.
 - Housekeeping: qc_metrics.csv and qc_flags.csv are sorted alphabetically by cell name, NOT in matrix order (merge() sorts). Always match to the matrix by cell name.
+
+## 2026-11-22 (Module 4 decisions, before running)
+- Normalisation: scran pooled size factors (quickCluster + computeSumFactors), then log-normalisation (logNormCounts). Reason: ~700-fold depth range and large cell-type differences; pooling limits composition bias. Library-size factors computed as a check (report correlation).
+- HVGs: top 2,000 by modelGeneVar, NO blocking by specimen (specimen ~ age; blocking would remove real signal). Specimen effects checked afterwards on PCA.
+- XIST, RPS4Y1, DDX3Y, UTY, KDM5D excluded from HVG selection (as logged 2026-11-22).
+- H1 marker genes are reported but never used to select HVGs.
+- Sensitivity for H3 (later): HVG numbers of 1,000 and 3,000.
+
+## 2026-11-22 (Module 4 run)
+- 03_normalisation.R ran: pooled size factors, 2,000 HVGs with sex genes excluded. Output: data/processed/sce_normalised.rds (git-ignored), data/metadata/hvg_2000.txt, figures/hvg_mean_variance.png.
+- scran/scuttle print deprecation warnings (functions moved to the scrapper package). Results unaffected; versions pinned by renv and recorded in results/sessionInfo_03.txt.
+- HBA2 (haemoglobin) appears among the top HVGs: possible blood-cell contamination or erythroid cells; to be checked at clustering.
