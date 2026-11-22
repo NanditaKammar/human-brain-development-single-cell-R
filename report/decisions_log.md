@@ -46,3 +46,9 @@ Each entry: date, decision, reason.
 - Limits: cannot separate same-sex specimens (e.g. GW10_PFC2 vs PFC3) or test sub-sample suffixes. GW13_PFC1 (24 cells) passes only weakly (XIST 0.375 vs Y 0.125).
 - XIST was detected in only ~68-80% of cells in the larger female specimens: an example of dropout (zeros are ambiguous).
 - Planned decision for normalisation (made before analysis): exclude XIST and Y-linked genes from the highly-variable-gene set so clusters are not driven by sex, which is confounded with specimen. They remain in the matrix.
+
+## 2026-11-22 (QC)
+- Mitochondrial genome genes are ABSENT from the matrix: no MT-* genes; none of the standard names (MT-ND1, MT-CO1, MT-ATP6, MT-CYB, MT-RNR1/2, or older styles) found. The MT* genes present (MTRNR2L*, MTRF1, MTRR, MTTP, MTSS1, MTUS1, MTX1-3, etc.) are nuclear. Cause unknown (likely filtered upstream; unverified).
+- Consequence: no mitochondrial-percentage filter is possible. Limitation to report. QC will use genes detected (and total UMIs), not stacked, because the two track each other closely.
+- QC plots show a continuous relationship between total UMIs and genes detected with no natural gap. Threshold will be a documented judgement call. Droplet-style cutoffs (e.g. 200 genes) are not appropriate for these deeply sequenced cells (up to ~1e6 UMIs per cell).
+- Authors' excluded cells (the 85) sit mostly at low depth on the UMI-vs-genes scatter (visual impression; to be quantified).
