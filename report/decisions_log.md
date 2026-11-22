@@ -52,3 +52,12 @@ Each entry: date, decision, reason.
 - Consequence: no mitochondrial-percentage filter is possible. Limitation to report. QC will use genes detected (and total UMIs), not stacked, because the two track each other closely.
 - QC plots show a continuous relationship between total UMIs and genes detected with no natural gap. Threshold will be a documented judgement call. Droplet-style cutoffs (e.g. 200 genes) are not appropriate for these deeply sequenced cells (up to ~1e6 UMIs per cell).
 - Authors' excluded cells (the 85) sit mostly at low depth on the UMI-vs-genes scatter (visual impression; to be quantified).
+
+## 2026-11-22 (QC threshold decision, made before applying)
+- Cells below genes-detected floors (all 2,394 cells): <200: 16; <500: 30; <1000: 50; <1500: 102; <2000: 215. Of these, outside the authors' set: 16, 30, 50, 54, 60.
+- Decision: primary floor = 1,000 genes detected (removes 50 cells, 2.1%, including the 2 empty cells). No stacked UMI floor (UMIs and genes detected are tightly linked). No per-specimen thresholds. No upper cutoff; doublets to be handled separately later.
+- Reasons: the log-log scatter shows low-depth cells trailing off from the main cloud. 1,000 removes that tail. The 52 cells at 1,000-1,500 genes form a continuous cloud with no natural break, so a higher floor (1,500: 102 cells; 2,000: 215 cells) has no justification.
+- Transparency: this floor was chosen after seeing that all 50 cells below 1,000 genes are absent from the authors' set. That agreement is corroboration, not independent evidence. The authors' set also omits 35 cells with >= 1,000 genes (4 at 1,000-1,500; 6 at 1,500-2,000; 25 at >= 2,000) for reasons we cannot see; we do not replicate those exclusions.
+- Sensitivity (H3, robustness): key results will be repeated with floors of 500 and 1,500 genes.
+- Flag, not delete: QC status is stored as pass_qc in data/metadata/qc_flags.csv; the raw matrix is untouched.
+- To check after applying: cells kept per specimen; whether any specimen loses a disproportionate share.
