@@ -61,3 +61,9 @@ Each entry: date, decision, reason.
 - Sensitivity (H3, robustness): key results will be repeated with floors of 500 and 1,500 genes.
 - Flag, not delete: QC status is stored as pass_qc in data/metadata/qc_flags.csv; the raw matrix is untouched.
 - To check after applying: cells kept per specimen; whether any specimen loses a disproportionate share.
+
+## 2026-11-22 (QC result)
+- Floor of 1,000 genes applied as a flag (pass_qc) in data/metadata/qc_flags.csv; the raw matrix is untouched.
+- The 35 cells outside the authors' set that pass our floor look ordinary: median 4,562 genes / 164,118 UMIs (authors' set: 4,028 / 160,681); max 8,771 genes and 512,119 UMIs (authors' set max: 12,458 / 2,188,554). No doublet-like extremes from counts. Reason for their exclusion unknown; we keep them.
+- The authors' set has a minimum of 1,011 genes detected, so their lower filter appears to be about 1,000 genes (inference). Our floor therefore largely reproduces it; the independence caveat recorded in the threshold entry stands, and the 500/1,500 sensitivity analysis carries the real weight.
+- Doublets: to be decided after reading the paper's Methods on how cells were captured and barcoded.
