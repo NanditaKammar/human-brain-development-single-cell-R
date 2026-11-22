@@ -35,16 +35,6 @@ Each entry: date, decision, reason.
 - Benchmark comparisons use only cells in the authors' progenitor/excitatory-neuron sheets. Authors' labels never enter our clustering, annotation or trajectory inference.
 - Minor inconsistency in authors' sheets: Monocle sheet has 1,057 neurons / 290 NPCs; subcluster sheets have 1,055 / 288.
 
-## 2026-11-21 (matching results)
-- SampleInfo (2,309 cells) matches the matrix by exact cell name: all found; week and PFC label agree for 2,309/2,309.
-- 85 matrix cells have no SampleInfo row, including both zero-count cells: GW26 48, GW16 13, GW23 16, GW10 5, GW12 3; none from GW08, GW09, GW13, GW19. Likely authors' QC removals (unverified).
-- Decision (before expression analysis): our QC thresholds will be set from QC metric distributions and biological rationale, NOT from the authors' exclusions. The authors' set is kept as a flag column (in_authors_set); we will report how many of the 85 our own QC removes.
-- Authors' classes (benchmark only): Stem cells 290, Neurons 1,057, GABAergic 701, OPC 117, Astrocytes 76, Microglia 68.
-- 257 of 290 'Stem cells' come from GW09, GW10 and GW16; the other six weeks supply 33. 576 of 701 GABAergic neurons are from GW23/GW26.
-- Addition to H2 (before expression analysis): report the pseudotime-week correlation overall AND within the excitatory-neuron class, because cell-type composition differs by week.
-- Benchmark comparisons use only cells in the authors' progenitor/excitatory-neuron sheets. Authors' labels never enter our clustering, annotation or trajectory inference.
-- Minor inconsistency in authors' sheets: Monocle sheet has 1,057 neurons / 290 NPCs; subcluster sheets have 1,055 / 288.
-
 ## 2026-11-22 (GEO metadata)
 - GEO series matrix downloaded directly (GEOquery's own download failed); parsed from disk. 39 GEO samples, 12 distinct specimen labels, each with one listed sex. Provenance recorded.
 - GEO stage text is incomplete ('week gestation') for 5 samples, GSM2970391-395 (GW23_PFC2_1 to _5). Decision: week is taken from the sample title and the authors' sheet (GW23); no cell week is changed.
