@@ -67,3 +67,8 @@ Each entry: date, decision, reason.
 - The 35 cells outside the authors' set that pass our floor look ordinary: median 4,562 genes / 164,118 UMIs (authors' set: 4,028 / 160,681); max 8,771 genes and 512,119 UMIs (authors' set max: 12,458 / 2,188,554). No doublet-like extremes from counts. Reason for their exclusion unknown; we keep them.
 - The authors' set has a minimum of 1,011 genes detected, so their lower filter appears to be about 1,000 genes (inference). Our floor therefore largely reproduces it; the independence caveat recorded in the threshold entry stands, and the 500/1,500 sensitivity analysis carries the real weight.
 - Doublets: to be decided after reading the paper's Methods on how cells were captured and barcoded.
+
+## 2026-11-22 (specimen QC)
+- Floor of 1,000 genes keeps 2,344 of 2,394 cells. Every specimen keeps >= 23 cells; no specimen loses more than 4.9% (GW23_PFC1: 7 of 143; GW26_PFC1: 27 of 747; GW16_PFC1: 9 of 789). GW08 and GW13 lose none. No specimen-specific concern.
+- Authors' Gene_num: minimum 1,009 (85 NA = cells outside their set); correlation with our n_genes 0.895; medians differ (2,560 vs 4,028 in their set), so it is a different measure. Consistent with a ~1,000-gene filter on their side; not an exact replication.
+- Housekeeping: qc_metrics.csv and qc_flags.csv are sorted alphabetically by cell name, NOT in matrix order (merge() sorts). Always match to the matrix by cell name.
