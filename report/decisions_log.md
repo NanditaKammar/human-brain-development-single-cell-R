@@ -50,3 +50,9 @@ Each entry: date, decision, reason.
 - GEO stage text is incomplete ('week gestation') for 5 samples, GSM2970391-395 (GW23_PFC2_1 to _5). Decision: week is taken from the sample title and the authors' sheet (GW23); no cell week is changed.
 - Identifier convention: specimen = week + PFC number (e.g. GW10_PFC2). Treated as one individual per specimen label; this is an inference, to be tested by the sex-marker check below.
 - Pre-specified check (before looking at results): for each specimen, if listed sex is female, the fraction of cells detecting XIST must exceed the fraction detecting any Y-linked gene (RPS4Y1, DDX3Y, UTY, KDM5D); if male, the reverse. Any specimen failing this is flagged as a possible cell-to-specimen mapping problem.
+
+## 2026-11-22 (sex-marker check result)
+- Pre-specified sex check: 12 of 12 specimens consistent. Female specimens show Y-gene detection <= 0.4%; male specimens show XIST <= 1.4% (larger specimens). Supports specimen-level mapping.
+- Limits: cannot separate same-sex specimens (e.g. GW10_PFC2 vs PFC3) or test sub-sample suffixes. GW13_PFC1 (24 cells) passes only weakly (XIST 0.375 vs Y 0.125).
+- XIST was detected in only ~68-80% of cells in the larger female specimens: an example of dropout (zeros are ambiguous).
+- Planned decision for normalisation (made before analysis): exclude XIST and Y-linked genes from the highly-variable-gene set so clusters are not driven by sex, which is confounded with specimen. They remain in the matrix.
