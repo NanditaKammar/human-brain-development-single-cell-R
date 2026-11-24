@@ -96,3 +96,4 @@ Each entry: date, decision, reason.
 - Leading PCs track week and specimen, which cannot be separated in this dataset.
 - Decision (20 PCs and sensitivity at 10 and 30 stated in project chat on 2026-11-22 before the run; recorded here after): use 20 PCs. Do not regress out n_genes or drop PC1, because n_genes also varies by cell type and the choice would be post hoc. Sensitivity run with PCs 2-20. At clustering, check specimen composition and median n_genes per cluster. Plan a leave-one-specimen-out run, noting GW10_PFC3 and GW23_PFC1.
 - Status: exploratory, computational only, no experimental validation. 
+- Specimen alone explains about 10% of variance in log10 n_genes (R2 0.0995), so depth varies mostly within specimens (cell-level), not between them.
