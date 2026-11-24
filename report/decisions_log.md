@@ -84,3 +84,15 @@ Each entry: date, decision, reason.
 - 03_normalisation.R ran: pooled size factors, 2,000 HVGs with sex genes excluded. Output: data/processed/sce_normalised.rds (git-ignored), data/metadata/hvg_2000.txt, figures/hvg_mean_variance.png.
 - scran/scuttle print deprecation warnings (functions moved to the scrapper package). Results unaffected; versions pinned by renv and recorded in results/sessionInfo_03.txt.
 - HBA2 (haemoglobin) appears among the top HVGs: possible blood-cell contamination or erythroid cells; to be checked at clustering.
+
+## 2026-11-24 (PCA result)
+
+- Run: 04_pca.R, PCA on 2,000 HVGs (scater::runPCA, 50 PCs), 2,344 cells. Size factors 0.011-13.8 (median 0.71), correlation with total UMI 0.98.
+- Scree: PC1 6.3%, PC2 3.0%, PC3 2.0%, PC4 1.2%, PC5 0.85%. Elbow at about PC4-5, flat tail after about PC10.
+- PC1: R2 0.68 with log n_genes, 0.45 with log n_umi, 0.30 with specimen, week rho -0.48. Mostly a detection axis.
+- PC2: specimen R2 0.31, week rho -0.47. PC3: specimen R2 0.26, week rho 0.40. PC2 and PC3 carry the progenitor versus neuronal marker contrast (descriptive correlations, not a test of H1).
+- Median n_genes per specimen ranges from 2,741 (GW23_PFC1) to 5,158 (GW10_PFC3) with no monotonic trend with week; same-week specimens differ (GW10 3,945-5,158; GW23 2,741 vs 3,733). Depth behaves partly as a specimen-level technical factor, not an age effect. The PC1-week correlation is not explained by median depth alone; cell-type mix may contribute (to check at clustering).
+- Correction: an earlier chat statement that depth is confounded with week is not supported by the per-specimen medians.
+- Leading PCs track week and specimen, which cannot be separated in this dataset.
+- Decision (20 PCs and sensitivity at 10 and 30 stated in project chat on 2026-11-22 before the run; recorded here after): use 20 PCs. Do not regress out n_genes or drop PC1, because n_genes also varies by cell type and the choice would be post hoc. Sensitivity run with PCs 2-20. At clustering, check specimen composition and median n_genes per cluster. Plan a leave-one-specimen-out run, noting GW10_PFC3 and GW23_PFC1.
+- Status: exploratory, computational only, no experimental validation. 
