@@ -109,3 +109,12 @@ Each entry: date, decision, reason.
 - Leading PCs track week and specimen, which cannot be separated in this dataset.
 - Decision (20 PCs and sensitivity at 10 and 30 stated in project chat on 2026-11-22 before the run; recorded here after): use 20 PCs. Do not regress out n_genes or drop PC1, because n_genes also varies by cell type and the choice would be post hoc. Sensitivity run with PCs 2-20. At clustering, check specimen composition and median n_genes per cluster. Plan a leave-one-specimen-out run, noting GW10_PFC3 and GW23_PFC1.
 - Status: exploratory, computational only, no experimental validation. 
+
+## 2026-12-29 (Module 5b decisions, before running)
+
+- Checks A-D were proposed in project chat on 2026-11-25 AFTER seeing the clustering diagnostics (data-informed, not blind); adopted here before they are run.
+- A: within GW16_PFC1 only, compare cluster 1 with the other GW16_PFC1 cells (findMarkers, Wilcoxon, up in cluster 1); report median n_genes and whether the top 50 genes are mainly haemoglobin, ribosomal or other technical genes. This is the only cluster comparison run before annotation.
+- B: recompute HVGs excluding the five sex genes AND haemoglobin genes (HBA1, HBA2, HBB, HBD, HBE1, HBG1, HBG2, HBM, HBQ1, HBZ where present); PCA on those HVGs; same clustering settings (20 PCs, k = 15, Louvain); report ARI versus the main clustering. Main analysis unchanged unless this changes conclusions materially; any change is logged first.
+- C: a cluster is labelled specimen-restricted if more than 90% of its cells come from one specimen AND no specimen from the adjacent weeks has 2% or more of its cells in that cluster. The rule applies to all clusters. Flagged clusters stay in sensitivity analyses and are flagged as excluded from the primary trajectory analysis.
+- D: annotation marker sets fixed before looking at any cluster-specific markers: radial glia (SOX2, PAX6, HES1, VIM, HOPX, PTPRZ1, FABP7); cycling (MKI67, TOP2A); intermediate progenitors (EOMES, NEUROG2, PPP1R17); excitatory neurons (NEUROD2, NEUROD6, STMN2, SLC17A7, SATB2, TBR1, BCL11B); inhibitory (GAD1, GAD2, DLX1, DLX2, DLX5); astrocytes (AQP4, GFAP, S100B); oligodendrocyte lineage (OLIG1, OLIG2, PDGFRA, SOX10); microglia (AIF1, C1QA, TYROBP, CX3CR1); endothelial/pericyte (CLDN5, PECAM1, PDGFRB); blood (HBA1, HBA2, HBB). Descriptive mean expression and dot plot by cluster; labels assigned by hand afterwards and logged.
+- Status: exploratory, computational only, no experimental validation. 

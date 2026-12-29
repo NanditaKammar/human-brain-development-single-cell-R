@@ -1,0 +1,11 @@
+"cluster","n_cells","top_specimen","top_pct","adjacent_max_row_prop","specimen_restricted"
+"1",214,"GW16_PFC1",96.7,0.008,TRUE
+"2",188,"GW10_PFC2",23.4,0.512,FALSE
+"3",60,"GW26_PFC1",53.3,0.072,FALSE
+"4",279,"GW16_PFC1",38,0.292,FALSE
+"5",396,"GW16_PFC1",88.4,0.333,FALSE
+"6",285,"GW26_PFC1",37.2,0.426,FALSE
+"7",411,"GW26_PFC1",42.6,0.448,FALSE
+"8",118,"GW26_PFC1",71.2,0.055,FALSE
+"9",230,"GW26_PFC1",81.3,0.199,FALSE
+"10",163,"GW26_PFC1",69.9,0.11,FALSE
