@@ -152,3 +152,14 @@ Each entry: date, decision, reason.
 - Thresholds: H3 uses ARI of 0.7 or higher. All runs are reported, including those that fail. The main analysis is not changed unless a change is logged first.
 - These runs test stability of the clustering to analysis choices. They do not validate the clusters biologically.
 - Status: exploratory, computational only, no experimental validation. 
+
+## 2026-12-31 (Module 5c sensitivity results)
+
+- Control S0 (all cells, 2,000 HVGs) reproduces the main clustering exactly (ARI 1.000; every cluster Jaccard 1.00), so the sensitivity function is a faithful copy of the pipeline. S0 was added to the logged plan as a control.
+- ARI against the main clustering across the 14 sensitivity runs: min 0.683 (S3_drop_GW26_PFC1), median 0.811, max 0.933. 13 of 14 runs meet the pre-set 0.7 threshold; below it: S3_drop_GW26_PFC1.
+- Number of clusters per run: 7 to 10.
+- Main clusters with best Jaccard below 0.5 (not reproduced), by run: cluster 1: drop_GW16_PFC1; cluster 2: none; cluster 3: hvg1000, drop_GW09_PFC1, drop_GW12_PFC1, drop_GW26_PFC1; cluster 4: none; cluster 5: drop_GW16_PFC1; cluster 6: none; cluster 7: none; cluster 8: hvg3000, drop_GW09_PFC1, drop_GW23_PFC2, drop_GW26_PFC1; cluster 9: drop_GW26_PFC1; cluster 10: drop_GW12_PFC1, drop_GW23_PFC1, drop_GW26_PFC1.
+- Reading: clusters 2, 4, 6 and 7 reproduce in every run. Clusters 1 and 5 fail only when GW16_PFC1 is dropped (expected: they are mostly that specimen). Cluster 9 fails only without GW26_PFC1. Cluster 10 is moderately sensitive (three failures). Cluster 3 (60 cells, microglia-like markers) and cluster 8 (haemoglobin signal) are fragile as partitions; small-cluster Jaccard is also sensitive to a few cells moving.
+- This supports the clustering component of H3 (ARI of 0.7 or higher in 13 of 14 runs). The second H3 component (50% of top-100 trajectory genes replicating) is untested: no trajectory and no replication dataset yet. S1 (QC floor) is still to run.
+- These runs test stability to analysis choices only. They do not validate the clusters biologically.
+- Status: exploratory, computational only, no experimental validation. 
