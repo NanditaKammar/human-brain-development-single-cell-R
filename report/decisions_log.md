@@ -128,3 +128,10 @@ Each entry: date, decision, reason.
 - Correction: an earlier descriptive summary said cluster 3 was low on all markers. The earlier marker list had no microglia genes. Cluster 3 is microglia-like.
 - Provisional labels (marker-based, read from the dot plot and means, unvalidated; to be benchmarked against the authors' labels only afterwards): 1 = neuron-like, specimen-restricted, unresolved; 2 = early excitatory-neuron-like; 3 = microglia-like; 4 = cycling progenitor-like; 5 = mixed neuronal and radial-glia signal (possible transition state or doublets, low confidence); 6 and 9 = excitatory-neuron-like; 7 = inhibitory-lineage-like; 8 = neuron-like with haemoglobin signal and low gene detection, low confidence; 10 = non-cycling radial-glia/astroglia-like.
 - Status: exploratory, computational only, no experimental validation. Protocol and donor identity still unverified. 
+
+## 2026-12-31 (Protocol evidence)
+
+- The Human Cell Atlas project page for this dataset lists library construction method: Smart-seq2. It lists no sequencing platform. This is a secondary source; the paper's Methods were not readable (paywalled), so the protocol is probable but NOT verified against the paper.
+- Consistent with this: median total counts per cell about 160,000 (too high for droplet UMI data), and the paper's reference list cites Smart-seq2 and Census.
+- Consequence if confirmed: wells hold one cell each, so droplet-style doublets are not the main concern (double capture still possible); the matrix named UMI_count is likely Census-style count estimates, not true UMIs. The report must not describe the data as UMI or droplet-based.
+- Status: exploratory, computational only, no experimental validation. 
