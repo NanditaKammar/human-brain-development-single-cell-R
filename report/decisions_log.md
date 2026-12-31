@@ -135,3 +135,20 @@ Each entry: date, decision, reason.
 - Consistent with this: median total counts per cell about 160,000 (too high for droplet UMI data), and the paper's reference list cites Smart-seq2 and Census.
 - Consequence if confirmed: wells hold one cell each, so droplet-style doublets are not the main concern (double capture still possible); the matrix named UMI_count is likely Census-style count estimates, not true UMIs. The report must not describe the data as UMI or droplet-based.
 - Status: exploratory, computational only, no experimental validation. 
+
+## 2026-12-31 (Count type check)
+
+- Checked the first 200 cells: every non-zero value in the count matrix is a whole number (min 1, median 13, mean 43.5, max 22,507).
+- This weakens the earlier guess that the matrix holds Census-style estimated counts. Whole numbers are consistent with read counts, UMI-like counts or rounded estimates; the type is undetermined. The report will say 'counts of undetermined type' until the Methods are verified.
+- No change to the pipeline: scran size factors and logNormCounts accept integer counts.
+- Status: exploratory, computational only, no experimental validation. 
+
+## 2026-12-31 (Module 5c sensitivity plan, before running)
+
+- S1 QC floor: repeat the pipeline with minimum genes detected = 500 and 1,500 instead of 1,000.
+- S2 variable genes: repeat with the top 1,000 and top 3,000 instead of 2,000 (same exclusions: sex genes).
+- S3 leave-one-specimen-out: drop each of the 12 specimens in turn, recompute HVGs, PCA and clustering on the remaining cells (20 PCs, k = 15, Louvain). GW10_PFC3 and GW23_PFC1 are examined with particular care because they differ most in depth and composition.
+- Metrics for every run: number of clusters; ARI against the main clustering on the cells both runs share; and for each main cluster, the best Jaccard overlap with any cluster in the new run. A main cluster counts as reproduced in a run if that best Jaccard is 0.5 or higher (threshold fixed now).
+- Thresholds: H3 uses ARI of 0.7 or higher. All runs are reported, including those that fail. The main analysis is not changed unless a change is logged first.
+- These runs test stability of the clustering to analysis choices. They do not validate the clusters biologically.
+- Status: exploratory, computational only, no experimental validation. 
